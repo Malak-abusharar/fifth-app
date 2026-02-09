@@ -10,7 +10,7 @@ export default function Appbar({drawerWidth}) {
   <AppBar position="static" sx={{ width: `calc(100% - ${drawerWidth}px)`, ml: `${drawerWidth}px` }} >
         <Toolbar>
           <Link href="/" sx={{ flexGrow: 1 }} color="inherit" underline="none">
-            Expensesssssssssssssssssssssssssssssss
+            Expenses
           </Link>
           <Typography variant="body1" color="inherit" mr={2}>
             Malak
