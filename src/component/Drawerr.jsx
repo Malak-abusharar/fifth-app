@@ -13,7 +13,9 @@ import AddBoxIcon from '@mui/icons-material/AddBox';
 import AccountBoxIcon from '@mui/icons-material/AccountBox';
 import TuneIcon from '@mui/icons-material/Tune';
 import LogoutIcon from '@mui/icons-material/Logout';
+import { useNavigate } from "react-router";
 export default function Drawerr({drawerWidth}) {
+   let navigate = useNavigate();
   return (
     <Drawer
         sx={{
@@ -30,16 +32,23 @@ export default function Drawerr({drawerWidth}) {
         <Toolbar />
         <Divider/>
          <List>
-          <ListItem disablePadding>
-            <ListItemButton>
+         <ListItem disablePadding>
+            <ListItemButton onClick={() => {
+              navigate("/")
+            }
+            }>
               <ListItemIcon>
                 <MonetizationOnIcon />
               </ListItemIcon>
               <ListItemText primary="Expenese" />
             </ListItemButton>
           </ListItem>
+        
           <ListItem disablePadding>
-            <ListItemButton>
+            <ListItemButton  onClick={() => {
+              navigate("add")
+            }
+            }>
               <ListItemIcon>
                 <AddBoxIcon />
               </ListItemIcon>
