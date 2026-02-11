@@ -1,7 +1,9 @@
 export default function Expenses() {
   return (
     <div>
-      Expenses
+      <p>hi</p>
+      <p>hi</p>
+      <p>hi</p>
     </div>
   )
 }
