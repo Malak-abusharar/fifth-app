@@ -3,9 +3,11 @@ import { indigo } from "@mui/material/colors";
 import ArrowIcon from '@mui/icons-material/ArrowForward';
 const ColorButton = styled(Button)(({ theme }) => ({
   color: theme.palette.getContrastText(indigo[500]),
-  backgroundColor: theme.palette.primary.main,
+  // @ts-ignore
+  backgroundColor: theme.palette.myColor.main,
   '&:hover': {
     backgroundColor: theme.palette.primary.light,
+    scale:"0.9"
   },
 }));
 export default function Add() {

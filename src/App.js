@@ -21,6 +21,11 @@ const router = createBrowserRouter(
 const darkTheme = createTheme({
   palette: {
     mode: 'dark',
+    // @ts-ignore
+    myColor:{
+      main:"#2196f3",
+      contrastText: "#fff"
+    },
     primary: {main: pink[500], light: pink[200]}
 
   },
