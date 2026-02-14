@@ -40,6 +40,9 @@ export default function Drawerr({ drawerWidth, setMyMode }) {
           <IconButton
             color="inherit"
             onClick={() => {
+              localStorage.setItem("currentMode",
+                theme.palette.mode === "light"? "dark" : "light"
+              )
               setMyMode(theme.palette.mode === "light" ? "dark" : "light");
             }}
           >
