@@ -2,7 +2,7 @@ import { Outlet } from "react-router";
 import Appbar from "component/Appbar";
 import Drawerr from "component/Drawerr";
 import { Box, createTheme, CssBaseline, ThemeProvider } from "@mui/material";
-import { green, pink } from "@mui/material/colors";
+import { green } from "@mui/material/colors";
 import { useState } from "react";
 const drawerWidth = 240;
 export default function Root() {

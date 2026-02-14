@@ -1,5 +1,4 @@
 import {
-  Button,
   Divider,
   Drawer,
   IconButton,
@@ -8,7 +7,6 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
-  Toolbar,
   useTheme,
 } from "@mui/material";
 import MonetizationOnIcon from "@mui/icons-material/MonetizationOn";
@@ -26,6 +24,7 @@ export default function Drawerr({ drawerWidth, setMyMode }) {
   return (
     <Drawer
       sx={{
+        display:{xs: "none", sm:"block"},
         width: `${drawerWidth}px`,
         flexShrink: 0,
         "& .MuiDrawer-paper": {
@@ -55,6 +54,7 @@ export default function Drawerr({ drawerWidth, setMyMode }) {
         <ListItem disablePadding
         // @ts-ignore
         sx={{bgcolor: locate.pathname === "/"?
+         // @ts-ignore
          theme.palette.malak.main : null}}>
           <ListItemButton
             onClick={() => {
