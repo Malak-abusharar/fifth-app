@@ -2,8 +2,9 @@ import { Outlet } from "react-router";
 import Appbar from "component/Appbar";
 import Drawerr from "component/Drawerr";
 import { Box, createTheme, CssBaseline, ThemeProvider } from "@mui/material";
-import { green } from "@mui/material/colors";
 import { useState } from "react";
+import React from "react";
+import getDesignTokens from "styles/Theme";
 const drawerWidth = 240;
 export default function Root() {
   const [mode, setMyMode] = useState(
@@ -13,25 +14,8 @@ export default function Root() {
         ? "light"
         : "dark",
   );
-  const darkTheme = createTheme({
-    palette: {
-      // @ts-ignore
-      mode,
-      ...(mode === "light"
-        ? {
-            // palette values for Light mode
-            malak: {
-              main: "#2196f3",
-            },
-          }
-        : {
-            // palette values for dark mode
-            malak: {
-              main: green[500],
-            },
-          }),
-    },
-  });
+  const Theme = React.useMemo(() => 
+    createTheme(getDesignTokens(mode)), [mode])
   const [Display, setDisplay] = useState("none");
   const [typeDrawer, setTypeDrawer] = useState("permanent");
   const showDrawer = () => {
@@ -44,7 +28,7 @@ export default function Root() {
   }
   
   return (
-    <ThemeProvider theme={darkTheme}>
+    <ThemeProvider  theme={Theme}>
       <CssBaseline />
       <div>
         <Appbar
