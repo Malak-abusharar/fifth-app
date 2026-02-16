@@ -31,28 +31,18 @@ localStorage.getItem("currentMode") === null
             },
           }),
     },
-
-    // palette: {
-    //   // @ts-ignore
-    //   mode: myMode,
-    //   // @ts-ignore
-    //   myColor: {
-    //     main: "#2196f3",
-        
-    //   },
-    //   primary: { main: pink[500], light: pink[200] },
-    // },
   });
+  const [Display, setDisplay] = useState("none");
   return (
     <ThemeProvider theme={darkTheme}>
       <CssBaseline />
       <div>
-        <Appbar drawerWidth={drawerWidth} />
-        <Drawerr drawerWidth={drawerWidth} setMyMode={setMyMode} />
+        <Appbar drawerWidth={drawerWidth} setDisplay={setDisplay} />
+        <Drawerr drawerWidth={drawerWidth} setMyMode={setMyMode} Display={Display} />
         <Box
           component="main"
           sx={{
-            ml: `${drawerWidth}px`,
+            ml: {sm:`${drawerWidth}px`},
             display: "flex",
             mt: "50px",
             justifyContent: "center",
