@@ -17,6 +17,13 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import { useLocation, useNavigate } from "react-router";
 import { Brightness4, Brightness7 } from "@mui/icons-material";
 export default function Drawerr({hideDrawer, typeDrawer, Display, drawerWidth, setMyMode }) {
+   const listItem = [
+    {text: "Expenses", icon: <MonetizationOnIcon />, path: "/"},
+    {text: "Add", icon: <AddBoxIcon />, path: "/add"},
+    {text: "Profile", icon: <AccountBoxIcon />, path: "/profile"},
+    {text: "Settings", icon: <TuneIcon />, path: "/settings"},
+  ];
+
   let navigate = useNavigate();
   const theme = useTheme();
   let locate = useLocation();
@@ -56,54 +63,29 @@ export default function Drawerr({hideDrawer, typeDrawer, Display, drawerWidth, s
           </IconButton>
         </ListItem>
         <Divider />
-        <ListItem disablePadding
-        // @ts-ignore
-        sx={{bgcolor: locate.pathname === "/"?
-         // @ts-ignore
-         theme.palette.malak.main : null}}>
-          <ListItemButton
-            onClick={() => {
-              navigate("/");
-            }}
-          >
-            <ListItemIcon>
-              <MonetizationOnIcon />
-            </ListItemIcon>
-            <ListItemText primary="Expenese" />
-          </ListItemButton>
-        </ListItem>
 
-        <ListItem disablePadding
-        sx={{bgcolor: locate.pathname === "/add"?
+        {listItem.map((item) => {
+          return(
+        <ListItem key={item.text} disablePadding
+        // @ts-ignore
+        sx={{bgcolor: locate.pathname === item.path?
          // @ts-ignore
          theme.palette.malak.main : null}}>
           <ListItemButton
             onClick={() => {
-              navigate("add");
+              navigate(item.path);
             }}
           >
             <ListItemIcon>
-              <AddBoxIcon />
+              {item.icon}
             </ListItemIcon>
-            <ListItemText primary="Add" />
+            <ListItemText primary={item.text} />
           </ListItemButton>
         </ListItem>
-        <ListItem disablePadding>
-          <ListItemButton>
-            <ListItemIcon>
-              <AccountBoxIcon />
-            </ListItemIcon>
-            <ListItemText primary="Profile" />
-          </ListItemButton>
-        </ListItem>
-        <ListItem disablePadding>
-          <ListItemButton>
-            <ListItemIcon>
-              <TuneIcon />
-            </ListItemIcon>
-            <ListItemText primary="Settings" />
-          </ListItemButton>
-        </ListItem>
+          )
+        }
+        )}
+
         <ListItem disablePadding>
           <ListItemButton>
             <ListItemIcon>
