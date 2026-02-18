@@ -2,6 +2,7 @@ import { Box, Button, InputAdornment, styled, TextField } from "@mui/material";
 import { indigo } from "@mui/material/colors";
 import ArrowIcon from "@mui/icons-material/ArrowForward";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 const ColorButton = styled(Button)(({ theme }) => ({
   color: theme.palette.getContrastText(indigo[500]),
   // @ts-ignore
@@ -15,6 +16,7 @@ const ColorButton = styled(Button)(({ theme }) => ({
 export default function Add() {
   const [title, setTitle] = useState("");
   const [price, setPrice] = useState(0);
+  const navigate = useNavigate();
   return (
     <Box component="form" sx={{ width: "400px" }}>
       <TextField
@@ -57,7 +59,10 @@ export default function Add() {
               "Content-Type": "application/json",
             },
              body: JSON.stringify({ title, price }),
-          });
+          }).then(() => {
+            navigate("/")
+          }
+            )
         }}
         sx={{ ml: "300px", mt: "10px" }}
       >
