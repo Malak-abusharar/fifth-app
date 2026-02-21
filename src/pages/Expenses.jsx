@@ -9,9 +9,11 @@ export default function Expenses() {
       .then((response) => response.json())
       .then((data) => setMyData(data));
   }, [myData]);
+  let amount = 0;
   return (
     <Box>
       {myData.map((item) => {
+      amount += item.price;
         return(
       <Paper key={item.id}
         sx={{
@@ -46,7 +48,9 @@ export default function Expenses() {
         )
       }
       )}
-
+        <Typography variant="h6"
+        sx={{mt:"30px", width:"100%", textAlign:"center"}}>
+          You Spend {amount}$</Typography>
     </Box>
   );
 }

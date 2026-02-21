@@ -1,3 +1,9 @@
 {
-  "myData": []
+  "myData": [
+    {
+      "id": "fc19",
+      "title": "book",
+      "price": 20
+    }
+  ]
 }
