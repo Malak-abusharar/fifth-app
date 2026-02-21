@@ -34,12 +34,9 @@ export default function Root() {
         <Appbar
           drawerWidth={drawerWidth}
           showDrawer={showDrawer}        />
-        <Drawerr
-          drawerWidth={drawerWidth}
-          setMyMode={setMyMode}
-          Display={Display}
-          typeDrawer={typeDrawer}
-          hideDrawer={hideDrawer}       />
+        <Drawerr 
+        {...{drawerWidth, setMyMode, Display, typeDrawer, hideDrawer}}
+               />
         <Box
           component="main"
           sx={{

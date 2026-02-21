@@ -1,4 +1,5 @@
 import {
+  Box,
   Divider,
   Drawer,
   IconButton,
@@ -29,72 +30,74 @@ export default function Drawerr({hideDrawer, typeDrawer, Display, drawerWidth, s
   let locate = useLocation();
   console.log(locate.pathname);
   return (
-    <Drawer
-      sx={{
-        display:{xs: Display, sm:"block"},
-        width: `${drawerWidth}px`,
-        flexShrink: 0,
-        "& .MuiDrawer-paper": {
+  <Box component="nav">
+      <Drawer
+        sx={{
+          display:{xs: Display, sm:"block"},
           width: `${drawerWidth}px`,
-          boxSizing: "border-box",
-        },
-      }}
-      variant= {typeDrawer}
-      anchor="left"
-      open={true}
-      onClose={() => {
-      hideDrawer()
-      }
-      }
-    >
-      <List>
-        <ListItem disablePadding
-        sx={{display:"flex", justifyContent:"center", mb:"12px"}}>
-          <IconButton
-            color="inherit"
-            onClick={() => {
-              localStorage.setItem("currentMode",
-                theme.palette.mode === "light"? "dark" : "light"
-              )
-              setMyMode(theme.palette.mode === "light" ? "dark" : "light");
-            }}
-          >
-            {theme.palette.mode === "dark" ? <Brightness7 sx={{color:"yellow"}} /> : <Brightness4 />}
-          </IconButton>
-        </ListItem>
-        <Divider />
-
-        {listItem.map((item) => {
-          return(
-        <ListItem key={item.text} disablePadding
-        // @ts-ignore
-        sx={{bgcolor: locate.pathname === item.path?
-         // @ts-ignore
-         theme.palette.malak.main : null}}>
-          <ListItemButton
-            onClick={() => {
-              navigate(item.path);
-            }}
-          >
-            <ListItemIcon>
-              {item.icon}
-            </ListItemIcon>
-            <ListItemText primary={item.text} />
-          </ListItemButton>
-        </ListItem>
-          )
+          flexShrink: 0,
+          "& .MuiDrawer-paper": {
+            width: `${drawerWidth}px`,
+            boxSizing: "border-box",
+          },
+        }}
+        variant= {typeDrawer}
+        anchor="left"
+        open={true}
+        onClose={() => {
+        hideDrawer()
         }
-        )}
-
-        <ListItem disablePadding>
-          <ListItemButton>
-            <ListItemIcon>
-              <LogoutIcon />
-            </ListItemIcon>
-            <ListItemText primary="Logout" />
-          </ListItemButton>
-        </ListItem>
-      </List>
-    </Drawer>
+        }
+      >
+        <List>
+          <ListItem disablePadding
+          sx={{display:"flex", justifyContent:"center", mb:"12px"}}>
+            <IconButton
+              color="inherit"
+              onClick={() => {
+                localStorage.setItem("currentMode",
+                  theme.palette.mode === "light"? "dark" : "light"
+                )
+                setMyMode(theme.palette.mode === "light" ? "dark" : "light");
+              }}
+            >
+              {theme.palette.mode === "dark" ? <Brightness7 sx={{color:"yellow"}} /> : <Brightness4 />}
+            </IconButton>
+          </ListItem>
+          <Divider />
+    
+          {listItem.map((item) => {
+            return(
+          <ListItem key={item.text} disablePadding
+          // @ts-ignore
+          sx={{bgcolor: locate.pathname === item.path?
+           // @ts-ignore
+           theme.palette.malak.main : null}}>
+            <ListItemButton
+              onClick={() => {
+                navigate(item.path);
+              }}
+            >
+              <ListItemIcon>
+                {item.icon}
+              </ListItemIcon>
+              <ListItemText primary={item.text} />
+            </ListItemButton>
+          </ListItem>
+            )
+          }
+          )}
+    
+          <ListItem disablePadding>
+            <ListItemButton>
+              <ListItemIcon>
+                <LogoutIcon />
+              </ListItemIcon>
+              <ListItemText primary="Logout" />
+            </ListItemButton>
+          </ListItem>
+        </List>
+      </Drawer>
+  </Box>
   );
 }
